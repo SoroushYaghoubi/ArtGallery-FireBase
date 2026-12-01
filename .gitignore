@@ -1,0 +1,14 @@
+# generated at build time
+public/app.js
+public/gallery.json
+public/gallery/
+public/gallery-images/
+
+# firebase CLI cache
+.firebase/
+
+# keys, never commit
+*.json.key
+gallery-reader.json
+
+node_modules/
