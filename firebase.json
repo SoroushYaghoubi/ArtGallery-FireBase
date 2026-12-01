@@ -1,6 +1,12 @@
 {
   "hosting": {
     "public": "public",
+    "headers": [
+      {
+        "source": "**",
+        "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+      }
+    ],
     "predeploy": [
       "tsc",
       "rclone sync gdrive: /tmp/sina-uploads",
