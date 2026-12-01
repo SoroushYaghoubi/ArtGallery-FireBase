@@ -1,7 +1,10 @@
 name: Deploy
+concurrency: deploy
 on:
   schedule: [cron: "*/5 * * * *"]
   workflow_dispatch:
+  push:
+    branches: [main]
 jobs:
   deploy:
     runs-on: ubuntu-latest
