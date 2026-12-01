@@ -10,8 +10,7 @@ jobs:
       - env:
           GCP_KEY: ${{ secrets.GCP_KEY }}
         run: |
-          npm i -g typescript
-          curl -sL https://firebase.tools | bash
+          npm i -g typescript firebase-tools
           curl -s https://rclone.org/install.sh | sudo bash
           printf '%s' "$GCP_KEY" > key.json
           export GOOGLE_APPLICATION_CREDENTIALS=$PWD/key.json
