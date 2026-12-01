@@ -1,0 +1,18 @@
+{
+  "hosting": {
+    "public": "public",
+    "predeploy": [
+      "tsc",
+      "rclone sync gdrive: /tmp/sina-uploads",
+      "python3 build_gallery.py /tmp/sina-uploads"
+    ],
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "postdeploy": [
+      "rm -rf /tmp/sina-uploads public/gallery-images public/gallery public/gallery.json"
+    ]
+  }
+}
