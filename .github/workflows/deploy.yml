@@ -1,0 +1,19 @@
+name: Deploy
+on:
+  schedule: [cron: "*/5 * * * *"]
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GCP_KEY: ${{ secrets.GCP_KEY }}
+        run: |
+          npm i -g typescript
+          curl -sL https://firebase.tools | bash
+          curl -s https://rclone.org/install.sh | sudo bash
+          printf '%s' "$GCP_KEY" > key.json
+          export GOOGLE_APPLICATION_CREDENTIALS=$PWD/key.json
+          rclone config create gdrive drive scope=drive.readonly service_account_file=$PWD/key.json root_folder_id=1FUMkdiCx_XEZTFH_OdyQTAHLmfirovrT
+          firebase deploy --non-interactive
